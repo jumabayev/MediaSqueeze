@@ -1,0 +1,20 @@
+services:
+  mediasqueeze:
+    build: .
+    image: mediasqueeze:latest
+    container_name: mediasqueeze
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Çekirdek sayısının yarısı kadar paralel ffmpeg.
+      MAX_PARALLEL_JOBS: 2
+      # Yükleme limiti — büyük dosya için artırın.
+      MAX_UPLOAD_BYTES: 5368709120  # 5 GB
+    volumes:
+      # İsterseniz host'ta kalsın diye bir volume bağlayın; yoksa container
+      # yeniden başladığında otomatik temizlenir.
+      - mediasqueeze-data:/data
+
+volumes:
+  mediasqueeze-data:
